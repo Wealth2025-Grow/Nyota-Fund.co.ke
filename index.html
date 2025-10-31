@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Nyota Fund - Quick Loans Made Easy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --primary: #006c00; /* Kenyan green */
+            --secondary: #ce1126; /* Kenyan red */
+            --accent: #FFFFFF; /* White */
+            --light: #f8f9fa; /* Light gray for backgrounds */
+            --dark: #2c3e50; /* Dark blue for text */
+            --success: #28a745; /* Green for success */
+            --warning: #ffc107; /* Yellow for warning */
+            --danger: #dc3545; /* Red for danger */
+            --text-dark: #333333; /* Dark text */
+            --text-light: #666666; /* Light text */
+        }
+        body {
+            background-color: #ffffff;
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            overflow-x: hidden;
+        }
+        html {
+            height: -webkit-fill-available;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        /* Header & Navigation */
+        header {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .logo-icon {
+            margin-right: 8px;
+            font-size: 1.5rem;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+            background: rgba(255,255,255,0.2);
+        }
+        .nav-links a.active {
+            color: var(--accent);
+            background: rgba(255,255,255,0.2);
+        }
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #008000 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .hero-content p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #a50e1f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+        .btn-copy {
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+        .btn-copy:hover {
+            background: #005000;
+        }
+        .btn-copy.copied {
+            background: var(--success);
+        }
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background: var(--light);
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-title h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .feature-card p {
+            color: var(--text-light);
+        }
+        /* Forms */
+        .auth-section, .loan-application, .contact, .payment-section {
+            padding: 5rem 0;
+            background: var(--light);
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+        .auth-form, .application-form, .contact-form, .payment-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            width: 100%;
+        }
+        .form-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+            background: white;
+            color: var(--text-dark);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 108, 0, 0.1);
+        }
+        /* KSH Icon */
+        .ksh-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 5px;
+            color: var(--text-dark);
+        }
+        .amount-with-icon {
+            display: flex;
+            align-items: center;
+        }
+        /* County Search */
+        .county-search-container {
+            position: relative;
+        }
+        .county-search {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            background: white;
+            color: var(--text-dark);
+        }
+        .county-search:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        .county-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 10;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .county-results.active {
+            display: block;
+        }
+        .county-option {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            color: var(--text-dark);
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .county-option:hover {
+            background: var(--primary);
+            color: white;
+        }
+        /* Next of Kin Section */
+        .next-of-kin-section {
+            background: #f0f8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--primary);
+        }
+        .next-of-kin-section h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .next-of-kin-section h4::before {
+            content: "👥";
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        /* Employment Section */
+        .employment-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--primary);
+        }
+        .employment-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .employment-option {
+            flex: 1;
+            text-align: center;
+        }
+        .employment-option input {
+            display: none;
+        }
+        .employment-option label {
+            display: block;
+            padding: 1rem;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-dark);
+        }
+        .employment-option input:checked + label {
+            border-color: var(--primary);
+            background: #f0f8f0;
+            color: var(--primary);
+        }
+        .income-details {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .income-details.active {
+            display: block;
+        }
+        /* Payment Instructions */
+        .payment-instructions {
+            background: #fff8e1;
+            border: 1px solid #ffd54f;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .payment-instructions h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .payment-steps {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+            color: var(--text-dark);
+        }
+        .payment-steps li {
+            margin-bottom: 0.8rem;
+        }
+        .till-info {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .mpesa-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px 8px 0 0;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .mpesa-banner::before {
+            content: "📱";
+            font-size: 1.5rem;
+        }
+        .till-info h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .till-details {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        .till-number-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .till-number {
+            font-size: 1.4rem;
+            font-weight: bold;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-family: monospace;
+            color: var(--text-dark);
+        }
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            color: white;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .notification-success {
+            background: var(--success);
+        }
+        .notification-error {
+            background: var(--danger);
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        /* Dashboard */
+        .dashboard {
+            padding: 2rem 0;
+            min-height: 80vh;
+            background: var(--light);
+        }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .dashboard-actions {
+            margin-bottom: 2rem;
+        }
+        .loans-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .loans-table th,
+        .loans-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            color: var(--text-dark);
+        }
+        .loans-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .status-pending {
+            color: var(--warning);
+            font-weight: 600;
+        }
+        .status-approved {
+            color: var(--success);
+            font-weight: 600;
+        }
+        .status-rejected {
+            color: var(--danger);
+            font-weight: 600;
+        }
+        .status-payment {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        /* Approval Section */
+        .approval-section {
+            padding: 5rem 0;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            background: var(--light);
+        }
+        .approval-message {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .approval-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 1.5rem;
+        }
+        .disbursement-info, .next-steps {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .disbursement-info h3, .next-steps h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .disbursement-info ul, .next-steps ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+            color: var(--text-dark);
+        }
+        .disbursement-info li, .next-steps li {
+            margin-bottom: 0.5rem;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background: white;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .testimonial-card:before {
+            content: """;
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 15px;
+        }
+        .testimonial-content {
+            margin-bottom: 1.2rem;
+            font-style: italic;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 0.9rem;
+        }
+        .author-info strong {
+            display: block;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        .author-info span {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        /* About & Contact */
+        .about, .contact {
+            padding: 5rem 0;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            background: var(--light);
+        }
+        .about-content h3, .contact-info h3 {
+            margin: 2rem 0 1rem 0;
+            color: var(--primary);
+        }
+        .about-content ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+            color: var(--text-dark);
+        }
+        .contact-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .contact-info p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            color: var(--text-dark);
+        }
+        .contact-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: var(--primary);
+        }
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: white;
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.8);
+        }
+        /* Page Sections */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            min-height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Auto-redirect animation */
+        .auto-redirect {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #e8f5e9;
+            border-radius: 8px;
+            border: 1px solid #4caf50;
+            color: var(--text-dark);
+        }
+        .countdown {
+            font-weight: bold;
+            color: var(--success);
+        }
+        /* Testimonial Prompt */
+        .testimonial-prompt {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            z-index: 999;
+            max-width: 350px;
+            animation: slideUp 0.5s ease;
+            border-left: 4px solid var(--primary);
+        }
+        .testimonial-prompt h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .testimonial-prompt p {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        .testimonial-prompt .btn {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+        .testimonial-prompt .btn-close {
+            background: #f8f9fa;
+            color: var(--text-light);
+            border: 1px solid #ddd;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        /* Dynamic Testimonial Popup - TOP RIGHT */
+        .dynamic-testimonial {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: white;
+            padding: 1.2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            z-index: 999;
+            max-width: 300px;
+            animation: slideInRight 0.5s ease;
+            border-left: 4px solid var(--primary);
+        }
+        .dynamic-testimonial h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        .dynamic-testimonial p {
+            margin-bottom: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+        .dynamic-testimonial .author {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 0.85rem;
+        }
+        .dynamic-testimonial .btn-close {
+            background: #f8f9fa;
+            color: var(--text-light);
+            border: 1px solid #ddd;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .loans-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .till-number-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .testimonial-prompt {
+                left: 20px;
+                right: 20px;
+                max-width: none;
+            }
+            .employment-options {
+                flex-direction: column;
+            }
+            .dynamic-testimonial {
+                top: 80px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        /* Extra responsive adjustments for all screen types */
+        @media (max-width: 480px) {
+            .container {
+                width: 95%;
+                padding: 0 10px;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .features, .auth-section, .loan-application, .contact, .payment-section {
+                padding: 3rem 0;
+            }
+            
+            .auth-form, .application-form, .contact-form, .payment-form {
+                padding: 1.5rem;
+            }
+            
+            .feature-card, .testimonial-card {
+                padding: 1.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .page-section {
+                min-height: calc(100vh - 120px);
+            }
+        }
+        
+        /* Support for foldable phones */
+        @media (max-width: 400px) and (max-height: 700px) {
+            .hero {
+                padding: 2rem 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .features, .auth-section, .loan-application, .contact, .payment-section {
+                padding: 2rem 0;
+            }
+            
+            .page-section {
+                min-height: calc(100vh - 100px);
+            }
+        }
+        
+        /* Support for curved screens - safe area insets */
+        @supports(padding: max(0px)) {
+            .container, header, footer {
+                padding-left: max(15px, env(safe-area-inset-left));
+                padding-right: max(15px, env(safe-area-inset-right));
+            }
+            
+            .hero, .features, .auth-section, .loan-application, .contact, .payment-section {
+                padding-left: max(0px, env(safe-area-inset-left));
+                padding-right: max(0px, env(safe-area-inset-right));
+            }
+            
+            body {
+                padding-left: env(safe-area-inset-left);
+                padding-right: env(safe-area-inset-right);
+            }
+        }
+        
+        /* Large screens optimization */
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1320px;
+            }
+            
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        /* Mobile menu for small screens */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: var(--primary);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-links a {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+            }
+        }
+        
+        /* Very small screens */
+        @media (max-width: 320px) {
+            .container {
+                width: 100%;
+                padding: 0 10px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.6rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .auth-form, .application-form, .contact-form, .payment-form {
+                padding: 1rem;
+            }
+        }
+        
+        /* Landscape mode for mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                padding: 2rem 0;
+                min-height: 70vh;
+            }
+            
+            .features, .auth-section, .loan-application, .contact, .payment-section {
+                padding: 2rem 0;
+                min-height: 70vh;
+            }
+            
+            .page-section {
+                min-height: calc(100vh - 60px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" onclick="showSection('home')">
+                    <span class="logo-icon">💰</span>Nyota<span>Fund</span>
+                </a>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="nav-link active" onclick="showSection('home'); toggleMobileMenu()">Home</a></li>
+                    <li><a href="#" class="nav-link" onclick="showSection('about'); toggleMobileMenu()">About Us</a></li>
+                    <li><a href="#" class="nav-link" onclick="showSection('testimonials'); toggleMobileMenu()">Testimonials</a></li>
+                    <li><a href="#" class="nav-link" onclick="showSection('contact'); toggleMobileMenu()">Contact Us</a></li>
+                    <li id="auth-links">
+                        <a href="#" class="nav-link" onclick="showSection('login'); toggleMobileMenu()">Login</a>
+                        <a href="#" class="nav-link" onclick="showSection('register'); toggleMobileMenu()">Register</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Home Section -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Get the Loan You Need, When You Need It</h1>
+                    <p>Nyota Fund provides quick and easy loans with competitive rates. Apply online and get approved within minutes!</p>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn btn-primary" onclick="showSection('register')">Get Started</a>
+                        <a href="#" class="btn btn-secondary" onclick="showSection('login')">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose Nyota Fund?</h2>
+                    <p>We offer the best loan services with customer satisfaction as our top priority</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Quick Approval</h3>
+                        <p>Get loan approval within 24 hours with our streamlined process</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>Low Interest</h3>
+                        <p>Competitive interest rates that won't break your budget</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Flexible Terms</h3>
+                        <p>Choose repayment terms that work for your financial situation</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📞</div>
+                        <h3>24/7 Support</h3>
+                        <p>Our customer service team is always here to help you</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Register Section -->
+    <section id="register" class="page-section">
+        <div class="auth-section">
+            <div class="container">
+                <div class="auth-form">
+                    <h2 class="form-title">Create Your Account</h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="reg-fullName">Full Name</label>
+                            <input type="text" id="reg-fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email</label>
+                            <input type="email" id="reg-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-phone">Phone Number</label>
+                            <input type="tel" id="reg-phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" name="password" required minlength="6">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+                    </form>
+                    <p style="text-align: center; margin-top: 1.5rem;">Already have an account? <a href="#" onclick="showSection('login')" style="color: var(--primary);">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Login Section -->
+    <section id="login" class="page-section">
+        <div class="auth-section">
+            <div class="container">
+                <div class="auth-form">
+                    <h2 class="form-title">Login to Your Account</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                    </form>
+                    <p style="text-align: center; margin-top: 1.5rem;">Don't have an account? <a href="#" onclick="showSection('register')" style="color: var(--primary);">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="page-section">
+        <div class="dashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2 id="welcome-message">Welcome!</h2>
+                    <a href="#" class="btn btn-primary" onclick="showSection('apply-loan')">Apply for New Loan</a>
+                </div>
+                <div class="loans-history">
+                    <h3>Your Loan Applications</h3>
+                    <div id="loans-list">
+                        <!-- Loans will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Apply Loan Section -->
+    <section id="apply-loan" class="page-section">
+        <div class="loan-application">
+            <div class="container">
+                <div class="application-form">
+                    <h2 class="form-title">Apply for a Loan</h2>
+                    <form id="loanForm">
+                        <div class="form-group">
+                            <label for="loan-amount">Loan Amount</label>
+                            <div class="amount-with-icon">
+                                <span class="ksh-icon">Ksh</span>
+                                <input type="number" id="loan-amount" name="amount" min="1000" max="1000000" required style="flex: 1;">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="loan-purpose">Loan Purpose</label>
+                            <textarea id="loan-purpose" name="purpose" rows="4" required placeholder="Please describe what you need the loan for..."></textarea>
+                        </div>
+                        
+                        <!-- Personal Details Section -->
+                        <div class="form-group">
+                            <label for="id-number">ID Number</label>
+                            <input type="text" id="id-number" name="idNumber" required placeholder="Enter your national ID number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mpesa-number">M-Pesa Number</label>
+                            <input type="tel" id="mpesa-number" name="mpesaNumber" required placeholder="Enter your M-Pesa number where the loan will be paid">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="county">County</label>
+                            <div class="county-search-container">
+                                <input type="text" id="county-search" class="county-search" placeholder="Search for your county...">
+                                <div id="county-results" class="county-results"></div>
+                            </div>
+                            <select id="county" name="county" required style="display: none;">
+                                <option value="">Select your county</option>
+                                <!-- Counties will be populated by JavaScript -->
+                            </select>
+                        </div>
+
+                        <!-- Next of Kin Section -->
+                        <div class="next-of-kin-section">
+                            <h4>Next of Kin Information</h4>
+                            <div class="form-group">
+                                <label for="kin-name">Full Name of Next of Kin</label>
+                                <input type="text" id="kin-name" name="kinName" required placeholder="Enter the full name of your next of kin">
+                            </div>
+                            <div class="form-group">
+                                <label for="kin-phone">Phone Number of Next of Kin</label>
+                                <input type="tel" id="kin-phone" name="kinPhone" required placeholder="Enter the phone number of your next of kin">
+                            </div>
+                            <div class="form-group">
+                                <label for="kin-relationship">Relationship with Next of Kin</label>
+                                <select id="kin-relationship" name="kinRelationship" required>
+                                    <option value="">Select relationship</option>
+                                    <option value="Spouse">Spouse</option>
+                                    <option value="Parent">Parent</option>
+                                    <option value="Sibling">Sibling</option>
+                                    <option value="Child">Child</option>
+                                    <option value="Relative">Relative</option>
+                                    <option value="Friend">Friend</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Employment Status Section -->
+                        <div class="employment-section">
+                            <h4>Employment Status</h4>
+                            <div class="employment-options">
+                                <div class="employment-option">
+                                    <input type="radio" id="employed" name="employment" value="employed" required>
+                                    <label for="employed">Employed</label>
+                                </div>
+                                <div class="employment-option">
+                                    <input type="radio" id="unemployed" name="employment" value="unemployed" required>
+                                    <label for="unemployed">Not Employed</label>
+                                </div>
+                            </div>
+                            <!-- Employed Details -->
+                            <div id="employed-details" class="income-details">
+                                <div class="form-group">
+                                    <label for="profession">Profession</label>
+                                    <input type="text" id="profession" name="profession" placeholder="Enter your profession" required>
+                                </div>
+                            </div>
+                            <!-- Unemployed Details -->
+                            <div id="unemployed-details" class="income-details">
+                                <div class="form-group">
+                                    <label for="income-source">Source of Income</label>
+                                    <select id="income-source" name="incomeSource" required>
+                                        <option value="">Select source of income</option>
+                                        <option value="Business">Business</option>
+                                        <option value="Farming">Farming</option>
+                                        <option value="Freelance">Freelance Work</option>
+                                        <option value="Investments">Investments</option>
+                                        <option value="Family Support">Family Support</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="other-income">If Other, please specify</label>
+                                    <input type="text" id="other-income" name="otherIncome" placeholder="Specify your source of income">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Payment Section -->
+    <section id="payment" class="page-section">
+        <div class="payment-section">
+            <div class="container">
+                <div class="payment-form">
+                    <h2 class="form-title">Payment Required</h2>
+                    <div class="payment-instructions">
+                        <h3>Trusteeship Fee Payment</h3>
+                        <p>To process your loan application, you need to pay a trusteeship fee. Please follow these steps:</p>
+                        <ol class="payment-steps">
+                            <li>Go to M-Pesa on your phone</li>
+                            <li>Select "Lipa Na M-Pesa"</li>
+                            <li>Select "Buy Goods and Services"</li>
+                            <li>Enter the Till Number: <strong>4473220</strong></li>
+                            <li>Enter the amount: <strong id="fee-amount"><span class="ksh-icon">Ksh</span> 0</strong></li>
+                            <li>Enter your M-Pesa PIN</li>
+                            <li>Wait for confirmation message</li>
+                        </ol>
+                    </div>
+                    <div class="till-info">
+                        <div class="mpesa-banner">
+                            M-PESA PAYMENT
+                        </div>
+                        <h4>Payment Details</h4>
+                        <p class="till-details">Till Name: HIGHTECH VENTURES</p>
+                        
+                        <div class="till-number-container">
+                            <span class="till-number">4473220</span>
+                            <button class="btn btn-copy" id="copyTillNumber">Copy Till Number</button>
+                        </div>
+                        
+                        <p class="till-details">Amount: <span id="display-fee-amount"><span class="ksh-icon">Ksh</span> 0</span></p>
+                    </div>
+                    <form id="paymentForm">
+                        <div class="form-group">
+                            <label for="mpesa-message">Paste M-Pesa Confirmation Message</label>
+                            <textarea id="mpesa-message" name="mpesaMessage" rows="4" required placeholder="Paste the complete M-Pesa confirmation message here..."></textarea>
+                            <small style="color: var(--text-light); display: block; margin-top: 5px;">Paste your M-Pesa confirmation message and click submit to proceed</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitPaymentBtn">Submit Payment Confirmation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Approval Section -->
+    <section id="approval" class="page-section">
+        <div class="approval-section">
+            <div class="container">
+                <div class="approval-message">
+                    <div class="approval-icon">✅</div>
+                    <h2>Application Submitted Successfully!</h2>
+                    <div class="approval-details">
+                        <p>Thank you for submitting your loan application and payment. Our team will review your application and get back to you within 24 hours.</p>
+                        
+                        <div class="disbursement-info">
+                            <h3>💰 Money Disbursement</h3>
+                            <p>Once your loan is approved, the money will be disbursed directly to your M-Pesa number: <strong id="disbursement-mpesa"></strong> within 2-4 hours.</p>
+                            <ul>
+                                <li>Ensure your M-Pesa number is correct and active</li>
+                                <li>Check your email for approval notifications</li>
+                                <li>Contact support if you don't receive funds within 24 hours of approval</li>
+                            </ul>
+                        </div>
+                        <div class="next-steps">
+                            <h3>Next Steps:</h3>
+                            <ol>
+                                <li>Application review (24 hours)</li>
+                                <li>Approval notification via email</li>
+                                <li>Funds disbursement to your M-Pesa</li>
+                                <li>Confirmation message</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <a href="#" class="btn btn-primary" onclick="showSection('dashboard')">View Dashboard</a>
+                        <a href="#" class="btn btn-secondary" onclick="showSection('home')">Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="page-section">
+        <div class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What Our Customers Say</h2>
+                    <p>Hear from our satisfied customers who have transformed their lives with our loan services</p>
+                </div>
+                <div class="testimonials-grid">
+                    <!-- 15 Static Testimonials -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Nyota Fund helped me expand my small business when I needed it most. The application process was so simple and I received the funds within 24 hours!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JM</div>
+                            <div class="author-info">
+                                <strong>James Mwangi</strong>
+                                <span>Small Business Owner</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "I was skeptical at first, but Nyota Fund proved to be reliable and trustworthy. They helped me pay for my daughter's school fees when I had no other options."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SN</div>
+                            <div class="author-info">
+                                <strong>Susan Nyambura</strong>
+                                <span>Teacher</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The interest rates are very reasonable compared to other lenders. I've taken two loans already and both experiences were excellent."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RO</div>
+                            <div class="author-info">
+                                <strong>Robert Ochieng</strong>
+                                <span>Farmer</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "I needed emergency funds for a medical bill and Nyota Fund came through for me. The customer service was compassionate and understanding."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AK</div>
+                            <div class="author-info">
+                                <strong>Alice Kamau</strong>
+                                <span>Nurse</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "As a single mother, getting a loan from traditional banks was impossible. Nyota Fund gave me a chance to start my catering business."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MW</div>
+                            <div class="author-info">
+                                <strong>Mary Wanjiku</strong>
+                                <span>Entrepreneur</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The mobile application process is so convenient. I applied from my phone and had the money the same day. Highly recommended!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">DK</div>
+                            <div class="author-info">
+                                <strong>David Kimani</strong>
+                                <span>Driver</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "I used the loan to buy inventory for my shop during the holiday season. The returns were great and I paid back easily."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">PM</div>
+                            <div class="author-info">
+                                <strong>Peter Maina</strong>
+                                <span>Shop Owner</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Transparent terms with no hidden charges. What you see is what you get. I appreciate the honesty in their services."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">LN</div>
+                            <div class="author-info">
+                                <strong>Lucy Nduta</strong>
+                                <span>Accountant</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "When my car broke down, Nyota Fund helped me get it fixed quickly so I could continue with my transport business. Lifesaver!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JM</div>
+                            <div class="author-info">
+                                <strong>John Mutiso</strong>
+                                <span>Taxi Driver</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Flexible repayment options made it easy for me to manage my finances. The staff was very helpful throughout the process."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">EK</div>
+                            <div class="author-info">
+                                <strong>Esther Kariuki</strong>
+                                <span>Beautician</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "I've recommended Nyota Fund to all my friends. They helped me start my poultry farming business that is now thriving."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SM</div>
+                            <div class="author-info">
+                                <strong>Samuel Mbugua</strong>
+                                <span>Farmer</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The online dashboard makes it easy to track my loan status and repayment schedule. Very user-friendly platform."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RN</div>
+                            <div class="author-info">
+                                <strong>Ruth Nyong'o</strong>
+                                <span>IT Professional</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "I was able to renovate my house thanks to Nyota Fund. The loan process was smooth and the funds were disbursed quickly."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">BK</div>
+                            <div class="author-info">
+                                <strong>Brian Kiprop</strong>
+                                <span>Engineer</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "As a student, I needed funds for my final year project. Nyota Fund understood my situation and offered me a suitable loan plan."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AO</div>
+                            <div class="author-info">
+                                <strong>Ann Omondi</strong>
+                                <span>University Student</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The customer support team is available 24/7 and very responsive. They answered all my questions patiently."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MM</div>
+                            <div class="author-info">
+                                <strong>Michael Musyoka</strong>
+                                <span>Sales Agent</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="page-section">
+        <div class="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Nyota Fund</h2>
+                    <p>Your trusted partner for financial solutions</p>
+                </div>
+                <div class="about-content">
+                    <h3>Our Mission</h3>
+                    <p>Nyota Fund is dedicated to providing accessible and affordable financial solutions to individuals and small businesses across Kenya. We believe everyone deserves access to credit when they need it most.</p>
+                    
+                    <h3>Our Vision</h3>
+                    <p>To be the leading digital lending platform in Kenya, empowering individuals and businesses to achieve their financial goals through innovative and transparent lending solutions.</p>
+                    
+                    <h3>Why Choose Us?</h3>
+                    <ul>
+                        <li>Quick and easy online application process</li>
+                        <li>Competitive interest rates</li>
+                        <li>Flexible repayment terms</li>
+                        <li>24/7 customer support</li>
+                        <li>Secure and confidential service</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="page-section">
+        <div class="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Get in touch with our customer support team</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p><span class="contact-icon">📞</span> <strong>Phone:</strong> 0293 8743 567</p>
+                        <p><span class="contact-icon">✉️</span> <strong>Email:</strong> nyotafund@gmail.com</p>
+                        <p><span class="contact-icon">📍</span> <strong>Address:</strong> Nairobi, Kenya</p>
+                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <h3>Send us a Message</h3>
+                        <div class="form-group">
+                            <label for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Your Email</label>
+                            <input type="email" id="contact-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Subject</label>
+                            <input type="text" id="contact-subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Nyota Fund</h3>
+                    <p>Your trusted partner for quick and easy loans. We provide financial solutions that help you achieve your goals.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showSection('home')">Home</a></li>
+                        <li><a href="#" onclick="showSection('about')">About Us</a></li>
+                        <li><a href="#" onclick="showSection('testimonials')">Testimonials</a></li>
+                        <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showSection('apply-loan')">Personal Loans</a></li>
+                        <li><a href="#" onclick="showSection('apply-loan')">Business Loans</a></li>
+                        <li><a href="#" onclick="showSection('apply-loan')">Emergency Loans</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p>Phone: 0293 8743 567</p>
+                    <p>Email: nyotafund@gmail.com</p>
+                    <p>Address: Nairobi, Kenya</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Nyota Fund. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Testimonial Prompt -->
+    <div id="testimonialPrompt" class="testimonial-prompt" style="display: none;">
+        <h4>Share Your Experience</h4>
+        <p>We'd love to hear about your experience with Nyota Fund. Your feedback helps us improve our services!</p>
+        <button class="btn btn-primary" onclick="showSection('contact')">Share Feedback</button>
+        <button class="btn btn-close" onclick="closeTestimonialPrompt()">Maybe Later</button>
+    </div>
+    <!-- Dynamic Testimonial Popup Container -->
+    <div id="dynamicTestimonialContainer"></div>
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+    <script>
+        // Current user data
+        let currentUser = null;
+        let userLoans = [];
+        let trusteeshipFee = 0;
+        let pageViewCount = 0;
+        let testimonialPromptShown = false;
+        let dynamicTestimonialInterval;
+        
+        // All 47 counties in Kenya
+        const kenyaCounties = [
+            "Baringo", "Bomet", "Bungoma", "Busia", "Elgeyo-Marakwet", "Embu", "Garissa", "Homa Bay", "Isiolo", "Kajiado",
+            "Kakamega", "Kericho", "Kiambu", "Kilifi", "Kirinyaga", "Kisii", "Kisumu", "Kitui", "Kwale", "Laikipia",
+            "Lamu", "Machakos", "Makueni", "Mandera", "Marsabit", "Meru", "Migori", "Mombasa", "Murang'a", "Nairobi",
+            "Nakuru", "Nandi", "Narok", "Nyamira", "Nyandarua", "Nyeri", "Samburu", "Siaya", "Taita-Taveta", "Tana River",
+            "Tharaka-Nithi", "Trans Nzoia", "Turkana", "Uasin Gishu", "Vihiga", "Wajir", "West Pokot"
+        ];
+        
+        // Dynamic testimonials data
+        const dynamicTestimonials = [
+            {
+                content: "Just received my second loan from Nyota Fund! The process gets faster each time. Amazing service!",
+                author: "Sarah K.",
+                occupation: "Freelance Designer"
+            },
+            {
+                content: "I was able to pay my medical bills thanks to the quick loan from Nyota Fund. Thank you for the help during a difficult time!",
+                author: "Michael T.",
+                occupation: "Retired Teacher"
+            },
+            {
+                content: "The mobile app made applying so easy! Had the funds in my account within hours. Highly recommend!",
+                author: "Daniel W.",
+                occupation: "Rideshare Driver"
+            },
+            {
+                content: "As a small business owner, Nyota Fund has been a lifesaver for managing cash flow during slow seasons.",
+                author: "Grace M.",
+                occupation: "Boutique Owner"
+            },
+            {
+                content: "Reasonable interest rates and flexible repayment terms. Much better than other lenders I've tried.",
+                author: "Paul O.",
+                occupation: "Construction Worker"
+            },
+            {
+                content: "Customer service was exceptional! They guided me through the entire process and answered all my questions.",
+                author: "Linda A.",
+                occupation: "Stay-at-home Mom"
+            },
+            {
+                content: "Used the loan to upgrade my farming equipment. The increased productivity has been worth every shilling!",
+                author: "Joseph N.",
+                occupation: "Farmer"
+            },
+            {
+                content: "Fast, transparent, and reliable. Exactly what I needed to cover unexpected car repair costs.",
+                author: "Brian K.",
+                occupation: "Sales Representative"
+            },
+            {
+                content: "The online application took less than 10 minutes! Funds were in my M-Pesa by the afternoon.",
+                author: "Mercy J.",
+                occupation: "Hair Stylist"
+            },
+            {
+                content: "Nyota Fund helped me start my small grocery store. Now I'm earning a steady income for my family.",
+                author: "Kevin L.",
+                occupation: "Shopkeeper"
+            }
+        ];
+        
+        // Initialize counties dropdown and search
+        function initializeCounties() {
+            const countySelect = document.getElementById('county');
+            const countySearch = document.getElementById('county-search');
+            const countyResults = document.getElementById('county-results');
+            
+            // Populate the select dropdown
+            kenyaCounties.forEach(county => {
+                const option = document.createElement('option');
+                option.value = county;
+                option.textContent = county;
+                countySelect.appendChild(option);
+            });
+            
+            // Handle county search
+            countySearch.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                countyResults.innerHTML = '';
+                
+                if (searchTerm.length > 0) {
+                    const filteredCounties = kenyaCounties.filter(county => 
+                        county.toLowerCase().includes(searchTerm)
+                    );
+                    
+                    if (filteredCounties.length > 0) {
+                        countyResults.classList.add('active');
+                        
+                        filteredCounties.forEach(county => {
+                            const option = document.createElement('div');
+                            option.className = 'county-option';
+                            option.textContent = county;
+                            option.addEventListener('click', function() {
+                                countySearch.value = county;
+                                countySelect.value = county;
+                                countyResults.classList.remove('active');
+                            });
+                            countyResults.appendChild(option);
+                        });
+                    } else {
+                        countyResults.classList.remove('active');
+                    }
+                } else {
+                    countyResults.classList.remove('active');
+                }
+            });
+            
+            // Close results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!countySearch.contains(e.target) && !countyResults.contains(e.target)) {
+                    countyResults.classList.remove('active');
+                }
+            });
+        }
+        
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+        
+        // Show dynamic testimonial
+        function showDynamicTestimonial() {
+            const container = document.getElementById('dynamicTestimonialContainer');
+            const randomIndex = Math.floor(Math.random() * dynamicTestimonials.length);
+            const testimonial = dynamicTestimonials[randomIndex];
+            
+            const testimonialElement = document.createElement('div');
+            testimonialElement.className = 'dynamic-testimonial';
+            testimonialElement.innerHTML = `
+                <h4>Happy Customer</h4>
+                <p>"${testimonial.content}"</p>
+                <div class="author">- ${testimonial.author}, ${testimonial.occupation}</div>
+                <button class="btn btn-close" onclick="this.parentElement.remove()">Close</button>
+            `;
+            
+            container.appendChild(testimonialElement);
+            
+            // Auto-remove after 10 seconds
+            setTimeout(() => {
+                if (testimonialElement.parentElement) {
+                    testimonialElement.remove();
+                }
+            }, 10000);
+        }
+        
+        // Start dynamic testimonial interval
+        function startDynamicTestimonials() {
+            // Show first testimonial after 34.5 seconds
+            setTimeout(showDynamicTestimonial, 34500);
+            
+            // Then show one every 34.5 seconds
+            dynamicTestimonialInterval = setInterval(showDynamicTestimonial, 34500);
+        }
+        
+        // Stop dynamic testimonials
+        function stopDynamicTestimonials() {
+            if (dynamicTestimonialInterval) {
+                clearInterval(dynamicTestimonialInterval);
+            }
+        }
+        
+        // Save current section to localStorage
+        function saveCurrentSection(sectionId) {
+            localStorage.setItem('currentSection', sectionId);
+        }
+        
+        // Get saved section from localStorage
+        function getSavedSection() {
+            return localStorage.getItem('currentSection') || 'home';
+        }
+        
+        // Show section function
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find and activate the correct nav link
+            const activeLink = document.querySelector(`.nav-link[onclick="showSection('${sectionId}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // Save current section
+            saveCurrentSection(sectionId);
+            
+            // Update auth links based on login status
+            updateAuthLinks();
+            
+            // Load user-specific data if logged in
+            if (currentUser && sectionId === 'dashboard') {
+                loadUserDashboard();
+            }
+            
+            // Track page views for testimonial prompt
+            if (!testimonialPromptShown) {
+                pageViewCount++;
+                if (pageViewCount >= 3) {
+                    setTimeout(showTestimonialPrompt, 3000);
+                }
+            }
+            
+            // Handle payment section display
+            if (sectionId === 'payment') {
+                updatePaymentAmount();
+            }
+            
+            // Scroll to top of the section
+            window.scrollTo(0, 0);
+        }
+        
+        // Update payment amount dynamically
+        function updatePaymentAmount() {
+            // Generate random trusteeship fee between 190 and 290
+            trusteeshipFee = generateTrusteeshipFee();
+            
+            // Update fee display
+            document.getElementById('fee-amount').innerHTML = `<span class="ksh-icon">Ksh</span> ${trusteeshipFee}`;
+            document.getElementById('display-fee-amount').innerHTML = `<span class="ksh-icon">Ksh</span> ${trusteeshipFee}`;
+        }
+        
+        // Show testimonial prompt
+        function showTestimonialPrompt() {
+            const prompt = document.getElementById('testimonialPrompt');
+            prompt.style.display = 'block';
+            testimonialPromptShown = true;
+        }
+        
+        // Close testimonial prompt
+        function closeTestimonialPrompt() {
+            const prompt = document.getElementById('testimonialPrompt');
+            prompt.style.display = 'none';
+        }
+        
+        // Generate random trusteeship fee between 190 and 290
+        function generateTrusteeshipFee() {
+            return Math.floor(Math.random() * (290 - 190 + 1)) + 190;
+        }
+        
+        // Handle employment status change
+        function handleEmploymentChange() {
+            const employedRadio = document.getElementById('employed');
+            const unemployedRadio = document.getElementById('unemployed');
+            const employedDetails = document.getElementById('employed-details');
+            const unemployedDetails = document.getElementById('unemployed-details');
+            
+            if (employedRadio.checked) {
+                employedDetails.classList.add('active');
+                unemployedDetails.classList.remove('active');
+                // Clear unemployed fields
+                document.getElementById('income-source').value = '';
+                document.getElementById('other-income').value = '';
+                // Make profession required
+                document.getElementById('profession').required = true;
+                // Make income source not required
+                document.getElementById('income-source').required = false;
+            } else if (unemployedRadio.checked) {
+                unemployedDetails.classList.add('active');
+                employedDetails.classList.remove('active');
+                // Clear employed fields
+                document.getElementById('profession').value = '';
+                // Make profession not required
+                document.getElementById('profession').required = false;
+                // Make income source required
+                document.getElementById('income-source').required = true;
+            }
+        }
+        
+        // Update authentication links
+        function updateAuthLinks() {
+            const authLinks = document.getElementById('auth-links');
+            if (currentUser) {
+                authLinks.innerHTML = `
+                    <a href="#" class="nav-link" onclick="showSection('dashboard'); toggleMobileMenu()">Dashboard</a>
+                    <a href="#" class="nav-link" onclick="logout(); toggleMobileMenu()">Logout</a>
+                `;
+            } else {
+                authLinks.innerHTML = `
+                    <a href="#" class="nav-link" onclick="showSection('login'); toggleMobileMenu()">Login</a>
+                    <a href="#" class="nav-link" onclick="showSection('register'); toggleMobileMenu()">Register</a>
+                `;
+            }
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            
+            document.getElementById('notification-container').appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+        
+        // Register form handler
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const userData = {
+                fullName: formData.get('fullName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                password: formData.get('password')
+            };
+            
+            // In a real app, you would send this to a server
+            // For demo, we'll store in localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Check if user already exists
+            if (users.find(user => user.email === userData.email)) {
+                showNotification('User with this email already exists!', 'error');
+                return;
+            }
+            
+            users.push(userData);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            showNotification('Registration successful! Please login.');
+            showSection('login');
+        });
+        
+        // Login form handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const email = formData.get('email');
+            const password = formData.get('password');
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                updateAuthLinks();
+                showNotification('Login successful!');
+                showSection('dashboard');
+            } else {
+                showNotification('Invalid email or password!', 'error');
+            }
+        });
+        
+        // Loan application form handler - FIXED
+        document.getElementById('loanForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                showNotification('Please login to apply for a loan', 'error');
+                showSection('login');
+                return;
+            }
+            
+            const formData = new FormData(this);
+            const employmentStatus = formData.get('employment');
+            const mpesaNumber = formData.get('mpesaNumber');
+            const county = document.getElementById('county').value;
+            const kinName = formData.get('kinName');
+            const kinPhone = formData.get('kinPhone');
+            const kinRelationship = formData.get('kinRelationship');
+            
+            // Validate M-Pesa number
+            if (!mpesaNumber || mpesaNumber.trim() === '') {
+                showNotification('Please enter your M-Pesa number', 'error');
+                return;
+            }
+            
+            // Validate M-Pesa number format (Kenyan phone number)
+            const mpesaRegex = /^(07\d{8}|2547\d{8}|01\d{8})$/;
+            if (!mpesaRegex.test(mpesaNumber.replace(/\s/g, ''))) {
+                showNotification('Please enter a valid M-Pesa number', 'error');
+                return;
+            }
+            
+            // Validate county
+            if (!county || county.trim() === '') {
+                showNotification('Please select your county', 'error');
+                return;
+            }
+            
+            // Validate next of kin information
+            if (!kinName || kinName.trim() === '') {
+                showNotification('Please enter the name of your next of kin', 'error');
+                return;
+            }
+            
+            if (!kinPhone || kinPhone.trim() === '') {
+                showNotification('Please enter the phone number of your next of kin', 'error');
+                return;
+            }
+            
+            // Validate next of kin phone number format
+            if (!mpesaRegex.test(kinPhone.replace(/\s/g, ''))) {
+                showNotification('Please enter a valid phone number for your next of kin', 'error');
+                return;
+            }
+            
+            if (!kinRelationship || kinRelationship.trim() === '') {
+                showNotification('Please select your relationship with the next of kin', 'error');
+                return;
+            }
+            
+            // Validate employment details based on selection
+            if (employmentStatus === 'employed') {
+                const profession = formData.get('profession');
+                if (!profession || profession.trim() === '') {
+                    showNotification('Please enter your profession', 'error');
+                    return;
+                }
+            } else if (employmentStatus === 'unemployed') {
+                const incomeSource = formData.get('incomeSource');
+                if (!incomeSource || incomeSource.trim() === '') {
+                    showNotification('Please select your source of income', 'error');
+                    return;
+                }
+            }
+            
+            const loanData = {
+                id: Date.now(),
+                amount: parseInt(formData.get('amount')),
+                purpose: formData.get('purpose'),
+                idNumber: formData.get('idNumber'),
+                mpesaNumber: mpesaNumber,
+                county: county,
+                kinName: kinName,
+                kinPhone: kinPhone,
+                kinRelationship: kinRelationship,
+                employment: employmentStatus,
+                profession: formData.get('profession'),
+                incomeSource: formData.get('incomeSource'),
+                otherIncome: formData.get('otherIncome'),
+                date: new Date().toLocaleDateString(),
+                status: 'payment',
+                fee: trusteeshipFee,
+                userEmail: currentUser.email
+            };
+            
+            // Generate random trusteeship fee between 190 and 290
+            trusteeshipFee = generateTrusteeshipFee();
+            loanData.fee = trusteeshipFee;
+            
+            // Store current loan application
+            localStorage.setItem('currentLoanApplication', JSON.stringify(loanData));
+            
+            showNotification('Loan application submitted successfully! Proceed to payment.');
+            showSection('payment');
+        });
+        
+        // Payment form handler - UPDATED
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const mpesaMessage = document.getElementById('mpesa-message').value;
+            
+            // Validate M-Pesa message
+            if (!mpesaMessage.trim()) {
+                showNotification('Please paste your M-Pesa confirmation message', 'error');
+                return;
+            }
+            
+            // Check if the message contains the correct till name and amount
+            const tillName = "HIGHTECH VENTURES";
+            const expectedAmount = trusteeshipFee;
+            
+            if (!mpesaMessage.includes(tillName) || (!mpesaMessage.includes(`Ksh${expectedAmount}`) && !mpesaMessage.includes(`Ksh ${expectedAmount}`))) {
+                showNotification('Invalid message! Paste the correct message to continue', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = document.getElementById('submitPaymentBtn');
+            submitBtn.textContent = 'Processing...';
+            submitBtn.disabled = true;
+            
+            // Simulate processing delay
+            setTimeout(() => {
+                // Save loan to user's loans
+                const loanData = JSON.parse(localStorage.getItem('currentLoanApplication'));
+                if (loanData) {
+                    loanData.status = 'pending';
+                    
+                    // Get user loans from localStorage
+                    const userLoans = JSON.parse(localStorage.getItem('userLoans') || '[]');
+                    userLoans.push(loanData);
+                    localStorage.setItem('userLoans', JSON.stringify(userLoans));
+                    
+                    // Clear current loan application
+                    localStorage.removeItem('currentLoanApplication');
+                    
+                    // Display M-Pesa number in approval section
+                    document.getElementById('disbursement-mpesa').textContent = loanData.mpesaNumber;
+                }
+                
+                showNotification('Payment confirmed successfully!');
+                showSection('approval');
+                
+                // Reset button
+                submitBtn.textContent = 'Submit Payment Confirmation';
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+        
+        // Copy Till Number function
+        document.getElementById('copyTillNumber').addEventListener('click', function() {
+            const tillNumber = '4473220';
+            navigator.clipboard.writeText(tillNumber).then(() => {
+                const button = this;
+                button.textContent = 'Copied!';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.textContent = 'Copy Till Number';
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(() => {
+                showNotification('Failed to copy till number', 'error');
+            });
+        });
+        
+        // Contact form handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+        
+        // Load user dashboard
+        function loadUserDashboard() {
+            // Update welcome message
+            document.getElementById('welcome-message').textContent = `Welcome, ${currentUser.fullName}!`;
+            
+            // Load user loans
+            userLoans = JSON.parse(localStorage.getItem('userLoans') || '[]');
+            const userSpecificLoans = userLoans.filter(loan => 
+                loan.userEmail === currentUser.email
+            );
+            
+            const loansList = document.getElementById('loans-list');
+            
+            if (userSpecificLoans.length === 0) {
+                loansList.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                        <p>You haven't applied for any loans yet.</p>
+                        <a href="#" class="btn btn-primary" onclick="showSection('apply-loan')" style="margin-top: 1rem;">Apply for Your First Loan</a>
+                    </div>
+                `;
+            } else {
+                let loansHTML = `
+                    <table class="loans-table">
+                        <thead>
+                            <tr>
+                                <th>Loan ID</th>
+                                <th>Amount</th>
+                                <th>Purpose</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                userSpecificLoans.forEach(loan => {
+                    let statusClass = '';
+                    if (loan.status === 'pending') statusClass = 'status-pending';
+                    if (loan.status === 'approved') statusClass = 'status-approved';
+                    if (loan.status === 'rejected') statusClass = 'status-rejected';
+                    if (loan.status === 'payment') statusClass = 'status-payment';
+                    
+                    loansHTML += `
+                        <tr>
+                            <td>#${loan.id}</td>
+                            <td><span class="ksh-icon">Ksh</span> ${loan.amount.toLocaleString()}</td>
+                            <td>${loan.purpose}</td>
+                            <td>${loan.date}</td>
+                            <td class="${statusClass}">${loan.status.charAt(0).toUpperCase() + loan.status.slice(1)}</td>
+                        </tr>
+                    `;
+                });
+                
+                loansHTML += `</tbody></table>`;
+                loansList.innerHTML = loansHTML;
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateAuthLinks();
+            showNotification('Logged out successfully');
+            showSection('home');
+        }
+        
+        // Check if user is logged in on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateAuthLinks();
+            }
+            
+            // Initialize counties dropdown and search
+            initializeCounties();
+            
+            // Show saved section or home by default
+            const savedSection = getSavedSection();
+            showSection(savedSection);
+            
+            // Set up employment status event listeners
+            document.getElementById('employed').addEventListener('change', handleEmploymentChange);
+            document.getElementById('unemployed').addEventListener('change', handleEmploymentChange);
+            
+            // Start dynamic testimonials
+            startDynamicTestimonials();
+            
+            // Update payment amount if on payment section
+            if (savedSection === 'payment') {
+                updatePaymentAmount();
+            }
+        });
+        
+        // Handle page refresh - save state before unload
+        window.addEventListener('beforeunload', function() {
+            const activeSection = document.querySelector('.page-section.active');
+            if (activeSection) {
+                saveCurrentSection(activeSection.id);
+            }
+        });
+    </script>
+</body>
+</html>
